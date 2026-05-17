@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script>
+        window.FontAwesomeConfig = {
+          autoReplaceSvg: 'nest'
+        };
+      </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RestoPeople - Restaurant Detail</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#8B0000', // Dark Burgundy
+                        secondary: '#D4A017', // Golden Yellow
+                    },
+                    fontFamily: {
+                        script: ['"Caveat"', 'cursive'],
+                        block: ['"Montserrat"', 'sans-serif'],
+                        body: ['"Inter"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Montserrat:wght@800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            overflow-x: hidden;
+            background: linear-gradient(180deg, #8B0000 0%, #D4A017 100%);
+            background-attachment: fixed;
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.8s ease-in-out forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Hide scrollbar for clean mobile look */
+        ::-webkit-scrollbar {
+            display: none;
+        }
+
+        /* Glassmorphism utility */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+
+        .glass-panel-light {
+            background: rgba(255, 255, 255, 0.95);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+        
+        /* Bottom Nav styling to ensure it sticks and looks good */
+        .bottom-nav-safe {
+            padding-bottom: env(safe-area-inset-bottom, 20px);
+        }
+    </style>
+</head>
+<body class="flex flex-col items-center min-h-[100dvh] w-full mx-auto relative antialiased" id="restaurant-detail-container">
+
+    <!-- Mobile Container Wrapper (375x840 constraint for primary layout) -->
+    <div class="w-full max-w-[375px] min-h-[100dvh] flex flex-col relative z-10 bg-transparent overflow-hidden">
+
+        <!-- Top Header Profile & Points (Inherited from Home) -->
+        <div class="w-full px-5 pt-12 pb-4 flex justify-between items-center z-20 sticky top-0 bg-gradient-to-b from-primary/90 to-transparent backdrop-blur-sm" id="home-header">
+            <div class="flex items-center gap-3">
+                <a href="#" class="w-10 h-10 rounded-full glass-panel flex items-center justify-center text-white hover:bg-white/20 transition-colors">
+                    <i class="fa-solid fa-arrow-left"></i>
+                </a>
+                <div>
+                    <h2 class="font-block text-white text-lg leading-none mt-1">Partenaire</h2>
+                </div>
+            </div>
+            
+            <div class="glass-panel rounded-full px-4 py-2 flex items-center gap-2 shadow-[0_4px_12px_rgba(0,0,0,0.1)]">
+                <i class="fa-solid fa-star text-secondary text-sm"></i>
+                <span class="font-block text-white text-sm font-bold">140 pts</span>
+            </div>
+        </div>
+
+        <!-- Main Scrollable Content -->
+        <div class="flex-1 w-full overflow-y-auto pb-32 flex flex-col z-10" id="restaurant-main-content">
+            
+            <!-- Hero Image Section -->
+            <div class="w-full relative h-[300px] fade-in" id="restaurant-hero">
+                <img class="w-full h-full object-cover" src="https://storage.googleapis.com/uxpilot-auth.appspot.com/19aba7df06-952b8c28fdd11a8d96ab.png" alt="Warm, inviting interior of a traditional Moroccan restaurant in Fes, with authentic decor, tagines, soft lighting, high quality" />
+                
+                <!-- Gradient Overlay -->
+                <div class="absolute inset-0 bg-gradient-to-t from-primary via-primary/40 to-transparent"></div>
+                
+                <!-- Restaurant Info Overlaid -->
+                <div class="absolute bottom-0 left-0 w-full p-5 flex flex-col gap-2">
+                    <div class="flex items-center gap-2 mb-1">
+                        <span class="bg-secondary text-primary font-block text-[10px] font-bold px-2 py-0.5 rounded-md shadow-sm">Ville Nouvelle</span>
+                        <span class="glass-panel text-white text-[10px] font-bold px-2 py-0.5 rounded-md flex items-center gap-1">
+                            <i class="fa-solid fa-star text-secondary"></i> 4.8
+                        </span>
+                    </div>
+                    <h1 class="font-block text-white text-4xl leading-tight drop-shadow-md">Dar Tajine</h1>
+                    <p class="font-body text-white/90 text-sm flex items-start gap-2 max-w-[280px]">
+                        <i class="fa-solid fa-location-dot mt-1 text-secondary"></i>
+                        <span>15 Avenue Hassan II, Maroc</span>
+                    </p>
+                </div>
+            </div>
+
+            <!-- Details Container -->
+            <div class="px-5 flex flex-col gap-6 mt-6 fade-in" style="animation-delay: 0.1s;" id="restaurant-details">
+                
+                <!-- Operating Hours & Status -->
+                <div class="glass-panel rounded-[20px] p-4 flex justify-between items-center">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-green-500/20 flex items-center justify-center text-green-400">
+                            <i class="fa-solid fa-clock"></i>
+                        </div>
+                        <div>
+                            <p class="font-block text-white text-sm font-bold">Ouvert</p>
+                            <p class="font-body text-white/70 text-xs">Ferme à 23:00</p>
+                        </div>
+                    </div>
+                    <button class="font-body text-secondary text-xs font-medium hover:underline flex items-center gap-1">
+                        Horaires <i class="fa-solid fa-chevron-down text-[10px]"></i>
+                    </button>
+                </div>
+
+                <!-- Mission & Partnership Card -->
+                <div class="bg-white rounded-[24px] p-6 shadow-[0_12px_30px_rgba(0,0,0,0.2)] relative overflow-hidden" id="mission-card">
+                    <!-- Decorative element -->
+                    <div class="absolute -right-10 -top-10 w-32 h-32 bg-secondary/10 rounded-full blur-2xl"></div>
+                    
+                    <h3 class="font-block text-primary text-xl mb-3 relative z-10">Notre Mission Ensemble</h3>
+                    <p class="font-body text-gray-600 text-sm leading-relaxed mb-6 relative z-10">
+                        Chez Dar Tajine, nous croyons que la cuisine marocaine est avant tout une question de partage. En partenariat avec <span class="font-script text-primary text-lg ml-1">Resto</span><span class="font-block text-primary font-bold">PEOPLE</span>, nous réduisons le gaspillage alimentaire en redistribuant nos restes du jour sous forme de repas chauds aux personnes dans le besoin partout au Maroc.
+                    </p>
+
+                    <!-- Impact Stats inside Mission Card -->
+                    <div class="bg-primary/5 rounded-[16px] p-4 border border-primary/10 relative z-10">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-full bg-secondary/20 flex items-center justify-center">
+                                <i class="fa-solid fa-hand-holding-heart text-secondary text-xl"></i>
+                            </div>
+                            <div>
+                                <p class="font-body text-gray-500 text-xs font-medium uppercase tracking-wider mb-1">Impact Dar Tajine</p>
+                                <div class="flex items-baseline gap-2">
+                                    <span class="font-block text-primary text-3xl font-bold">450</span>
+                                    <span class="font-body text-primary/70 text-sm font-medium">repas offerts</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Action Section -->
+                <div class="flex flex-col gap-4 mt-2" id="action-section">
+                    <button class="w-full bg-secondary text-primary font-block font-bold text-lg py-4 rounded-[20px] shadow-[0_8px_25px_rgba(212,160,23,0.4)] hover:bg-secondary/90 transition-transform active:scale-95 flex justify-center items-center gap-3">
+                        <i class="fa-solid fa-utensils"></i>
+                        Faire un don ici
+                    </button>
+                    
+                    <a href="#" class="text-center font-body text-white/80 text-sm hover:text-white transition-colors py-2">
+                        Retour à l'accueil
+                    </a>
+                </div>
+
+            </div>
+            
+            <!-- Spacer for bottom nav -->
+            <div class="h-10"></div>
+        </div>
+
+        <!-- Bottom Navigation Bar (Fixed) -->
+        <div class="fixed bottom-0 w-full max-w-[375px] bg-white rounded-t-[24px] shadow-[0_-8px_30px_rgba(0,0,0,0.15)] z-50 bottom-nav-safe" id="bottom-navigation">
+            <div class="flex justify-around items-center pt-4 pb-2 px-2">
+                <!-- Home (Active) -->
+                <a href="#" class="flex flex-col items-center gap-1 group w-16">
+                    <div class="relative">
+                        <i class="fa-solid fa-house text-xl text-primary transition-transform group-active:scale-90"></i>
+                        <div class="absolute -top-1 -right-1 w-2 h-2 bg-secondary rounded-full"></div>
+                    </div>
+                    <span class="font-body text-[10px] font-bold text-primary">Accueil</span>
+                </a>
+
+                <!-- Map -->
+                <a href="#" class="flex flex-col items-center gap-1 group w-16 opacity-60 hover:opacity-100 transition-opacity">
+                    <i class="fa-solid fa-map-location-dot text-xl text-gray-400 group-hover:text-primary transition-colors"></i>
+                    <span class="font-body text-[10px] font-medium text-gray-500 group-hover:text-primary transition-colors">Carte</span>
+                </a>
+
+                <!-- Rewards -->
+                <a href="#" class="flex flex-col items-center gap-1 group w-16 opacity-60 hover:opacity-100 transition-opacity">
+                    <i class="fa-solid fa-gift text-xl text-gray-400 group-hover:text-primary transition-colors"></i>
+                    <span class="font-body text-[10px] font-medium text-gray-500 group-hover:text-primary transition-colors">Récompenses</span>
+                </a>
+
+                <!-- Profile -->
+                <a href="#" class="flex flex-col items-center gap-1 group w-16 opacity-60 hover:opacity-100 transition-opacity">
+                    <i class="fa-regular fa-user text-xl text-gray-400 group-hover:text-primary transition-colors"></i>
+                    <span class="font-body text-[10px] font-medium text-gray-500 group-hover:text-primary transition-colors">Profil</span>
+                </a>
+            </div>
+            <!-- Active Indicator Bar -->
+            <div class="w-full flex justify-around mt-1 mb-1">
+                <div class="w-16 flex justify-center">
+                    <div class="w-8 h-1 bg-primary rounded-t-full"></div>
+                </div>
+                <div class="w-16"></div>
+                <div class="w-16"></div>
+                <div class="w-16"></div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Decorative Background Elements (Inherited from previous screens) -->
+    <div class="fixed top-[-10%] right-[-20%] w-64 h-64 bg-secondary/20 rounded-full blur-3xl pointer-events-none z-0"></div>
+    <div class="fixed bottom-[20%] left-[-20%] w-72 h-72 bg-primary/40 rounded-full blur-3xl pointer-events-none z-0"></div>
+
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  var allLinks = document.querySelectorAll('a');
+  allLinks.forEach(function(link) {
+    var text = (link.innerText || link.textContent).trim().toLowerCase();
+    var href = link.getAttribute('href');
+    if (href === '#' || !href) {
+      if (text.includes('accueil') || text.includes('home')) link.href = '2-Resto People 2 - Home Screen.html';
+      else if (text.includes('carte') || text.includes('map')) link.href = '7-Resto People 2 - Partner Map.html';
+      else if (text.includes('compense') || text.includes('reward') || text.includes('points')) link.href = '6-Resto People 2 - Points & Rewa.html';
+      else if (text.includes('profil') || text.includes('profile')) link.href = '8-Resto People 2 - User Profile.html';
+      else if (text.includes('don') || text.includes('donate')) link.href = '4-Resto People 2 - Donation Sele.html';
+    }
+  });
+  // Buttons
+  var allBtns = document.querySelectorAll('button');
+  allBtns.forEach(function(btn) {
+    var text = (btn.innerText || btn.textContent).trim().toLowerCase();
+    if (!btn.onclick) {
+      if (text.includes('commencer') || text.includes('connexion') || text.includes('connecter') || text.includes('créer')) 
+        btn.onclick = function(){ window.location.href = '1-Resto People 2 - Login/Signup.html'; };
+      else if (text.includes('don rapide') || text.includes('faire un don') || text.includes('confirmer')) 
+        btn.onclick = function(){ window.location.href = '4-Resto People 2 - Donation Sele.html'; };
+      else if (text.includes('accueil')) 
+        btn.onclick = function(){ window.location.href = '2-Resto People 2 - Home Screen.html'; };
+      else if (text.includes('compense') || text.includes('reward')) 
+        btn.onclick = function(){ window.location.href = '6-Resto People 2 - Points & Rewa.html'; };
+      else if (text.includes('détails') || text.includes('voir')) 
+        btn.onclick = function(){ window.location.href = '3-Resto People 2 - Restaurant De.html'; };
+    }
+  });
+});
+</script>
+
+</body>
+</html>

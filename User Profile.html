@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script>
+        window.FontAwesomeConfig = {
+          autoReplaceSvg: 'nest'
+        };
+      </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RestoPeople - User Profile</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#8B0000', // Dark Burgundy
+                        secondary: '#D4A017', // Golden Yellow
+                    },
+                    fontFamily: {
+                        script: ['"Caveat"', 'cursive'],
+                        block: ['"Montserrat"', 'sans-serif'],
+                        body: ['"Inter"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Montserrat:wght@800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            overflow-x: hidden;
+            background: linear-gradient(180deg, #8B0000 0%, #D4A017 100%);
+            background-attachment: fixed;
+        }
+        
+        ::-webkit-scrollbar {
+            display: none;
+        }
+
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+
+        .glass-panel-light {
+            background: rgba(255, 255, 255, 0.95);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+        
+        .bottom-nav-safe {
+            padding-bottom: env(safe-area-inset-bottom, 20px);
+        }
+    </style>
+</head>
+<body class="flex flex-col items-center min-h-[100dvh] w-full mx-auto relative antialiased m-0 p-0">
+
+    <!-- Mobile Container Wrapper -->
+    <div class="w-full max-w-[375px] min-h-[100dvh] flex flex-col relative z-10 overflow-hidden bg-white">
+
+        <!-- Top Header Background -->
+        <div class="h-48 bg-primary rounded-b-[40px] relative overflow-hidden shrink-0">
+            <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&q=80&w=800')] bg-cover bg-center opacity-20 mix-blend-overlay"></div>
+            <div class="absolute top-12 w-full px-6 flex justify-between items-center z-10">
+                <h1 class="font-block text-white text-xl">MON PROFIL</h1>
+                <button class="w-10 h-10 rounded-full glass-panel flex items-center justify-center text-white hover:bg-white/20 transition-colors">
+                    <i class="fa-solid fa-gear"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Profile Info Card (Overlapping) -->
+        <div class="px-5 -mt-16 relative z-20 shrink-0" id="profile-header">
+            <div class="bg-white rounded-[24px] p-6 shadow-[0_15px_35px_rgba(0,0,0,0.1)] border border-gray-50 flex flex-col items-center text-center">
+                <div class="w-24 h-24 rounded-full border-4 border-white shadow-lg -mt-14 mb-3 overflow-hidden bg-gray-100">
+                    <img src="https://storage.googleapis.com/uxpilot-auth.appspot.com/avatars/avatar-1.jpg" alt="Profile avatar" class="w-full h-full object-cover">
+                </div>
+                <h2 class="font-block text-gray-800 text-xl font-bold mb-1">Amina Benali</h2>
+                <p class="font-body text-gray-500 text-sm mb-4">amina.benali@email.com</p>
+                <div class="inline-flex items-center gap-2 bg-secondary/10 px-4 py-2 rounded-full border border-secondary/20">
+                    <i class="fa-solid fa-crown text-secondary"></i>
+                    <span class="font-body text-secondary text-sm font-bold">Niveau Or</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Scrollable Content -->
+        <div class="flex-1 overflow-y-auto pb-24 px-5 pt-6 space-y-6">
+            
+            <!-- Impact Summary -->
+            <section id="impact-summary-cards">
+                <h3 class="font-block text-gray-800 text-lg font-bold mb-4">Mon Impact</h3>
+                <div class="grid grid-cols-2 gap-4">
+                    <!-- Meals Donated -->
+                    <div class="bg-white rounded-[20px] p-4 shadow-[0_8px_25px_rgba(0,0,0,0.06)] border border-gray-50 flex flex-col items-center text-center">
+                        <div class="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center mb-3">
+                            <i class="fa-solid fa-bowl-food text-primary text-xl"></i>
+                        </div>
+                        <span class="font-block text-gray-800 text-2xl font-bold mb-1">42</span>
+                        <span class="font-body text-gray-500 text-xs">Repas offerts</span>
+                    </div>
+                    
+                    <!-- Total Donated -->
+                    <div class="bg-white rounded-[20px] p-4 shadow-[0_8px_25px_rgba(0,0,0,0.06)] border border-gray-50 flex flex-col items-center text-center">
+                        <div class="w-12 h-12 rounded-full bg-secondary/10 flex items-center justify-center mb-3">
+                            <i class="fa-solid fa-coins text-secondary text-xl"></i>
+                        </div>
+                        <span class="font-block text-gray-800 text-2xl font-bold mb-1">840</span>
+                        <span class="font-body text-gray-500 text-xs">Dhs donnés</span>
+                    </div>
+
+                    <!-- Total Points -->
+                    <div class="bg-white rounded-[20px] p-4 shadow-[0_8px_25px_rgba(0,0,0,0.06)] border border-gray-50 flex flex-col items-center text-center col-span-2">
+                        <div class="flex items-center gap-4 w-full">
+                            <div class="w-12 h-12 rounded-full bg-blue-50 flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-star text-blue-500 text-xl"></i>
+                            </div>
+                            <div class="flex-1 text-left">
+                                <span class="font-block text-gray-800 text-2xl font-bold block">84 <span class="text-sm text-gray-500 font-body font-normal">Points gagnés</span></span>
+                                <div class="w-full bg-gray-100 h-2 rounded-full mt-2">
+                                    <div class="bg-blue-500 h-2 rounded-full w-[84%]"></div>
+                                </div>
+                                <span class="font-body text-gray-400 text-[10px] mt-1 block">16 pts avant le prochain palier (100 pts)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Donation History -->
+            <section id="donation-history-list">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="font-block text-gray-800 text-lg font-bold">Historique</h3>
+                    <a href="#" class="font-body text-primary text-sm font-medium hover:underline">Voir tout</a>
+                </div>
+                
+                <div class="space-y-3">
+                    <!-- History Item 1 -->
+                    <div class="bg-white rounded-[16px] p-4 shadow-[0_4px_15px_rgba(0,0,0,0.04)] border border-gray-50 flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-[12px] bg-gray-100 overflow-hidden shrink-0">
+                            <img src="https://storage.googleapis.com/uxpilot-auth.appspot.com/83a098dadc-0a37dc1dc690689ffb67.png" alt="Restaurant" class="w-full h-full object-cover">
+                        </div>
+                        <div class="flex-1">
+                            <h4 class="font-block text-gray-800 text-sm font-bold">Dar Tajine Fès</h4>
+                            <p class="font-body text-gray-400 text-xs mt-0.5">12 Mai 2026 • 2 repas</p>
+                        </div>
+                        <div class="text-right">
+                            <span class="font-block text-secondary text-sm font-bold block">40 Dhs</span>
+                            <span class="font-body text-blue-500 text-[10px] font-medium">+4 pts</span>
+                        </div>
+                    </div>
+
+                    <!-- History Item 2 -->
+                    <div class="bg-white rounded-[16px] p-4 shadow-[0_4px_15px_rgba(0,0,0,0.04)] border border-gray-50 flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-[12px] bg-gray-100 overflow-hidden shrink-0 flex items-center justify-center">
+                            <i class="fa-solid fa-store text-gray-400 text-lg"></i>
+                        </div>
+                        <div class="flex-1">
+                            <h4 class="font-block text-gray-800 text-sm font-bold">Café Clock</h4>
+                            <p class="font-body text-gray-400 text-xs mt-0.5">05 Mai 2026 • 1 repas</p>
+                        </div>
+                        <div class="text-right">
+                            <span class="font-block text-secondary text-sm font-bold block">25 Dhs</span>
+                            <span class="font-body text-blue-500 text-[10px] font-medium">+2.5 pts</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Account Settings -->
+            <section id="account-settings">
+                <h3 class="font-block text-gray-800 text-lg font-bold mb-4">Paramètres</h3>
+                <div class="bg-white rounded-[20px] shadow-[0_8px_25px_rgba(0,0,0,0.04)] border border-gray-50 overflow-hidden">
+                    <a href="#" class="flex items-center justify-between p-4 border-b border-gray-50 hover:bg-gray-50 transition-colors">
+                        <div class="flex items-center gap-3">
+                            <div class="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center text-gray-500">
+                                <i class="fa-regular fa-user"></i>
+                            </div>
+                            <span class="font-body text-gray-700 text-sm font-medium">Informations personnelles</span>
+                        </div>
+                        <i class="fa-solid fa-chevron-right text-gray-300 text-sm"></i>
+                    </a>
+                    <a href="#" class="flex items-center justify-between p-4 border-b border-gray-50 hover:bg-gray-50 transition-colors">
+                        <div class="flex items-center gap-3">
+                            <div class="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center text-gray-500">
+                                <i class="fa-regular fa-bell"></i>
+                            </div>
+                            <span class="font-body text-gray-700 text-sm font-medium">Notifications</span>
+                        </div>
+                        <i class="fa-solid fa-chevron-right text-gray-300 text-sm"></i>
+                    </a>
+                    <a href="#" class="flex items-center justify-between p-4 hover:bg-gray-50 transition-colors">
+                        <div class="flex items-center gap-3">
+                            <div class="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center text-gray-500">
+                                <i class="fa-solid fa-shield-halved"></i>
+                            </div>
+                            <span class="font-body text-gray-700 text-sm font-medium">Sécurité & Confidentialité</span>
+                        </div>
+                        <i class="fa-solid fa-chevron-right text-gray-300 text-sm"></i>
+                    </a>
+                </div>
+            </section>
+
+            <!-- Logout Area -->
+            <section id="logout-action-area" class="pt-4 pb-8">
+                <button class="w-full bg-red-50 text-red-600 font-block font-bold text-sm py-4 rounded-[16px] border border-red-100 hover:bg-red-100 transition-colors flex justify-center items-center gap-2 shadow-sm">
+                    <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                    Se déconnecter
+                </button>
+            </section>
+        </div>
+
+        <!-- Bottom Navigation Bar (Fixed) -->
+        <div class="fixed bottom-0 w-full max-w-[375px] bg-white rounded-t-[24px] shadow-[0_-8px_30px_rgba(0,0,0,0.15)] z-50 bottom-nav-safe" id="bottom-navigation">
+            <div class="flex justify-around items-center pt-4 pb-2 px-2">
+                <!-- Home -->
+                <a href="#" class="flex flex-col items-center gap-1 group w-16 opacity-60 hover:opacity-100 transition-opacity">
+                    <i class="fa-solid fa-house text-xl text-gray-400 group-hover:text-primary transition-colors"></i>
+                    <span class="font-body text-[10px] font-medium text-gray-500 group-hover:text-primary transition-colors">Accueil</span>
+                </a>
+
+                <!-- Map -->
+                <a href="#" class="flex flex-col items-center gap-1 group w-16 opacity-60 hover:opacity-100 transition-opacity">
+                    <div class="relative">
+                        <i class="fa-solid fa-map-location-dot text-xl text-gray-400 group-hover:text-primary transition-colors"></i>
+                    </div>
+                    <span class="font-body text-[10px] font-medium text-gray-500 group-hover:text-primary transition-colors">Carte</span>
+                </a>
+
+                <!-- Rewards -->
+                <a href="#" class="flex flex-col items-center gap-1 group w-16 opacity-60 hover:opacity-100 transition-opacity">
+                    <i class="fa-solid fa-gift text-xl text-gray-400 group-hover:text-primary transition-colors"></i>
+                    <span class="font-body text-[10px] font-medium text-gray-500 group-hover:text-primary transition-colors">Récompenses</span>
+                </a>
+
+                <!-- Profile (Active) -->
+                <a href="#" class="flex flex-col items-center gap-1 group w-16">
+                    <i class="fa-solid fa-user text-xl text-primary transition-transform group-active:scale-90"></i>
+                    <span class="font-body text-[10px] font-bold text-primary">Profil</span>
+                </a>
+            </div>
+            <!-- Active Indicator Bar -->
+            <div class="w-full flex justify-around mt-1 mb-1">
+                <div class="w-16"></div>
+                <div class="w-16"></div>
+                <div class="w-16"></div>
+                <div class="w-16 flex justify-center">
+                    <div class="w-8 h-1 bg-primary rounded-t-full"></div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  var allLinks = document.querySelectorAll('a');
+  allLinks.forEach(function(link) {
+    var text = (link.innerText || link.textContent).trim().toLowerCase();
+    var href = link.getAttribute('href');
+    if (href === '#' || !href) {
+      if (text.includes('accueil') || text.includes('home')) link.href = '2-Resto People 2 - Home Screen.html';
+      else if (text.includes('carte') || text.includes('map')) link.href = '7-Resto People 2 - Partner Map.html';
+      else if (text.includes('compense') || text.includes('reward') || text.includes('points')) link.href = '6-Resto People 2 - Points & Rewa.html';
+      else if (text.includes('profil') || text.includes('profile')) link.href = '8-Resto People 2 - User Profile.html';
+      else if (text.includes('don') || text.includes('donate')) link.href = '4-Resto People 2 - Donation Sele.html';
+    }
+  });
+  // Buttons
+  var allBtns = document.querySelectorAll('button');
+  allBtns.forEach(function(btn) {
+    var text = (btn.innerText || btn.textContent).trim().toLowerCase();
+    if (!btn.onclick) {
+      if (text.includes('commencer') || text.includes('connexion') || text.includes('connecter') || text.includes('créer')) 
+        btn.onclick = function(){ window.location.href = '1-Resto People 2 - Login/Signup.html'; };
+      else if (text.includes('don rapide') || text.includes('faire un don') || text.includes('confirmer')) 
+        btn.onclick = function(){ window.location.href = '4-Resto People 2 - Donation Sele.html'; };
+      else if (text.includes('accueil')) 
+        btn.onclick = function(){ window.location.href = '2-Resto People 2 - Home Screen.html'; };
+      else if (text.includes('compense') || text.includes('reward')) 
+        btn.onclick = function(){ window.location.href = '6-Resto People 2 - Points & Rewa.html'; };
+      else if (text.includes('détails') || text.includes('voir')) 
+        btn.onclick = function(){ window.location.href = '3-Resto People 2 - Restaurant De.html'; };
+    }
+  });
+});
+</script>
+
+</body>
+</html>

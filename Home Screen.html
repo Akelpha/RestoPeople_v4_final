@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script>
+        window.FontAwesomeConfig = {
+          autoReplaceSvg: 'nest'
+        };
+      </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RestoPeople - Home Screen</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#8B0000', // Dark Burgundy
+                        secondary: '#D4A017', // Golden Yellow
+                    },
+                    fontFamily: {
+                        script: ['"Caveat"', 'cursive'],
+                        block: ['"Montserrat"', 'sans-serif'],
+                        body: ['"Inter"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Montserrat:wght@800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            overflow-x: hidden;
+            background: linear-gradient(180deg, #8B0000 0%, #D4A017 100%);
+            background-attachment: fixed;
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.8s ease-in-out forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Hide scrollbar for clean mobile look */
+        ::-webkit-scrollbar {
+            display: none;
+        }
+
+        /* Glassmorphism utility */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+
+        .glass-panel-light {
+            background: rgba(255, 255, 255, 0.95);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+        
+        /* Bottom Nav styling to ensure it sticks and looks good */
+        .bottom-nav-safe {
+            padding-bottom: env(safe-area-inset-bottom, 20px);
+        }
+    </style>
+</head>
+<body class="flex flex-col items-center min-h-[100dvh] w-full mx-auto relative antialiased" id="home-container">
+
+    <!-- Mobile Container Wrapper (375x840 constraint for primary layout) -->
+    <div class="w-full max-w-[375px] min-h-[100dvh] flex flex-col relative z-10 bg-transparent overflow-hidden">
+
+        <!-- Top Header Profile & Points -->
+        <div class="w-full px-5 pt-12 pb-4 flex justify-between items-center z-20 sticky top-0 bg-gradient-to-b from-primary/90 to-transparent backdrop-blur-sm" id="home-header">
+            <div class="flex items-center gap-3">
+                <div class="w-12 h-12 rounded-full border-2 border-secondary overflow-hidden relative shadow-[0_4px_12px_rgba(0,0,0,0.2)]">
+                    <img src="https://storage.googleapis.com/uxpilot-auth.appspot.com/avatars/avatar-1.jpg" alt="User Profile" class="w-full h-full object-cover">
+                </div>
+                <div>
+                    <p class="font-body text-white/80 text-xs font-medium">Bonjour,</p>
+                    <h2 class="font-block text-white text-lg leading-none">Sarah M.</h2>
+                </div>
+            </div>
+            
+            <div class="glass-panel rounded-full px-4 py-2 flex items-center gap-2 shadow-[0_4px_12px_rgba(0,0,0,0.1)]">
+                <i class="fa-solid fa-star text-secondary text-sm"></i>
+                <span class="font-block text-white text-sm font-bold">140 pts</span>
+            </div>
+        </div>
+
+        <!-- Main Scrollable Content -->
+        <div class="flex-1 w-full overflow-y-auto pb-28 px-5 flex flex-col z-10 gap-8" id="home-main-content">
+            
+            <!-- Hero / Slogan Section -->
+            <div class="pt-4 fade-in" style="animation-delay: 0.1s;">
+                <div class="flex items-baseline mb-2">
+                    <span class="font-script text-white text-4xl drop-shadow-sm">Resto</span>
+                    <span class="font-block text-white text-3xl tracking-tighter drop-shadow-sm ml-1">PEOPLE</span>
+                </div>
+                <p class="font-script text-secondary text-2xl drop-shadow-md">Mange. Souris. Vis.</p>
+                <p class="font-body text-white/90 text-sm mt-3 max-w-[280px] leading-relaxed">
+                    Transformez vos repas au Maroc en sourires pour ceux qui en ont besoin.
+                </p>
+            </div>
+
+            <!-- Recent Impact Snippet -->
+            <div class="glass-panel rounded-[20px] p-5 relative overflow-hidden fade-in" style="animation-delay: 0.2s;" id="impact-snippet">
+                <!-- Decorative background elements inside card -->
+                <div class="absolute -right-6 -top-6 w-24 h-24 bg-secondary/20 rounded-full blur-xl"></div>
+                
+                <div class="flex justify-between items-center mb-4 relative z-10">
+                    <h3 class="font-block text-white text-sm font-bold tracking-wide uppercase">Impact Récent au Maroc au Maroc</h3>
+                    <div class="w-2 h-2 rounded-full bg-green-400 animate-pulse"></div>
+                </div>
+                
+                <div class="flex items-end gap-3 relative z-10">
+                    <span class="font-block text-4xl text-secondary font-bold leading-none">1,248</span>
+                    <span class="font-body text-white/80 text-sm mb-1">repas offerts ce mois-ci</span>
+                </div>
+                
+                <div class="mt-4 bg-white/10 h-2 rounded-full overflow-hidden">
+                    <div class="bg-secondary h-full rounded-full w-[70%]" style="box-shadow: 0 0 10px rgba(212, 160, 23, 0.5);"></div>
+                </div>
+                <p class="font-body text-white/60 text-xs mt-2 text-right">Objectif: 2000 repas</p>
+            </div>
+
+            <!-- Quick Donation Tiles -->
+            <div class="fade-in" style="animation-delay: 0.3s;" id="quick-donations">
+                <div class="flex justify-between items-end mb-4">
+                    <h3 class="font-block text-white text-lg">Don Rapide</h3>
+                    <a href="#" class="font-body text-secondary text-xs font-medium hover:underline">Voir tout</a>
+                </div>
+                
+                <div class="grid grid-cols-3 gap-3">
+                    <!-- 10 Dhs -->
+                    <button class="glass-panel-light rounded-[16px] p-3 flex flex-col items-center justify-center gap-2 aspect-square shadow-[0_8px_20px_rgba(0,0,0,0.15)] transition-transform active:scale-95 border-b-4 border-b-secondary/50 relative overflow-hidden group">
+                        <div class="absolute inset-0 bg-gradient-to-br from-secondary/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                        <span class="font-block text-primary text-xl font-bold">10<span class="text-xs ml-0.5">Dhs</span></span>
+                        <div class="bg-primary/10 rounded-full px-2 py-0.5 flex items-center gap-1">
+                            <i class="fa-solid fa-star text-secondary text-[10px]"></i>
+                            <span class="font-body text-primary text-[10px] font-bold">+1 pt</span>
+                        </div>
+                    </button>
+                    
+                    <!-- 20 Dhs -->
+                    <button class="glass-panel-light rounded-[16px] p-3 flex flex-col items-center justify-center gap-2 aspect-square shadow-[0_8px_20px_rgba(0,0,0,0.15)] transition-transform active:scale-95 border-b-4 border-b-secondary relative overflow-hidden group">
+                        <!-- Highlighted badge -->
+                        <div class="absolute top-0 right-0 bg-secondary text-primary text-[8px] font-bold px-2 py-0.5 rounded-bl-lg z-10">POPULAIRE</div>
+                        <div class="absolute inset-0 bg-gradient-to-br from-secondary/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                        
+                        <span class="font-block text-primary text-2xl font-bold mt-1">20<span class="text-xs ml-0.5">Dhs</span></span>
+                        <div class="bg-primary/10 rounded-full px-2 py-0.5 flex items-center gap-1">
+                            <i class="fa-solid fa-star text-secondary text-[10px]"></i>
+                            <span class="font-body text-primary text-[10px] font-bold">+2 pts</span>
+                        </div>
+                    </button>
+                    
+                    <!-- 50 Dhs -->
+                    <button class="glass-panel-light rounded-[16px] p-3 flex flex-col items-center justify-center gap-2 aspect-square shadow-[0_8px_20px_rgba(0,0,0,0.15)] transition-transform active:scale-95 border-b-4 border-b-primary/50 relative overflow-hidden group">
+                        <div class="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                        <span class="font-block text-primary text-xl font-bold">50<span class="text-xs ml-0.5">Dhs</span></span>
+                        <div class="bg-primary/10 rounded-full px-2 py-0.5 flex items-center gap-1">
+                            <i class="fa-solid fa-star text-secondary text-[10px]"></i>
+                            <span class="font-body text-primary text-[10px] font-bold">+5 pts</span>
+                        </div>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Featured Partners Fès -->
+            <div class="fade-in" style="animation-delay: 0.4s;" id="featured-partners">
+                <div class="flex justify-between items-end mb-4">
+                    <h3 class="font-block text-white text-lg">Restaurants Partenaires</h3>
+                    <a href="#" class="font-body text-secondary text-xs font-medium hover:underline">Voir la carte</a>
+                </div>
+                
+                <div class="flex flex-col gap-4">
+                    <!-- Partner Card 1 -->
+                    <div class="bg-white rounded-[20px] overflow-hidden shadow-[0_12px_30px_rgba(0,0,0,0.2)] relative">
+                        <!-- Points Multiplier Badge -->
+                        <div class="absolute top-3 right-3 bg-secondary text-primary font-block text-xs font-bold px-3 py-1.5 rounded-full shadow-md z-10 flex items-center gap-1">
+                            <i class="fa-solid fa-bolt"></i> x2 Points
+                        </div>
+                        
+                        <div class="h-40 w-full relative">
+                            <img class="w-full h-full object-cover" src="https://storage.googleapis.com/uxpilot-auth.appspot.com/19aba7df06-1e8969b945fb925078d9.png" alt="Warm, inviting interior of a traditional Moroccan restaurant in Fes, with authentic decor, tagines, soft lighting, mobile UI card header format" />
+                            <!-- Gradient overlay for text readability -->
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+                            
+                            <div class="absolute bottom-3 left-4 right-4">
+                                <div class="flex items-center gap-2 mb-1">
+                                    <span class="bg-primary/90 text-white text-[10px] font-bold px-2 py-0.5 rounded-md backdrop-blur-sm">Ville Nouvelle</span>
+                                </div>
+                                <h4 class="font-block text-white text-xl">Dar Tajine</h4>
+                            </div>
+                        </div>
+                        
+                        <div class="p-4">
+                            <p class="font-body text-gray-600 text-sm mb-4 line-clamp-2">Spécialités marocaines authentiques. Pour chaque repas acheté, 5 Dhs sont reversés.</p>
+                            
+                            <button class="w-full bg-primary text-white font-block font-bold text-sm py-3 rounded-[12px] shadow-[0_4px_12px_rgba(139,0,0,0.3)] hover:bg-primary/90 transition-colors flex justify-center items-center gap-2">
+                                <i class="fa-solid fa-heart text-secondary"></i> Faire un don ici
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Partner Card 2 -->
+                    <div class="bg-white rounded-[20px] overflow-hidden shadow-[0_12px_30px_rgba(0,0,0,0.2)] relative">
+                        <div class="h-40 w-full relative">
+                            <img class="w-full h-full object-cover" src="https://storage.googleapis.com/uxpilot-auth.appspot.com/d02bfa1162-04a5d2e4191730dc32da.png" alt="Cozy modern cafe in Fes Morocco, serving coffee and pastries, bright lighting, mobile UI card header format" />
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+                            
+                            <div class="absolute bottom-3 left-4 right-4">
+                                <div class="flex items-center gap-2 mb-1">
+                                    <span class="bg-primary/90 text-white text-[10px] font-bold px-2 py-0.5 rounded-md backdrop-blur-sm">Médina (Bab Boujloud)</span>
+                                </div>
+                                <h4 class="font-block text-white text-xl">Café Clock</h4>
+                            </div>
+                        </div>
+                        
+                        <div class="p-4">
+                            <p class="font-body text-gray-600 text-sm mb-4 line-clamp-2">Un espace culturel et culinaire. Participez à notre programme de repas suspendus.</p>
+                            
+                            <button class="w-full bg-white text-primary border border-primary/20 font-block font-bold text-sm py-3 rounded-[12px] shadow-sm hover:bg-gray-50 transition-colors flex justify-center items-center gap-2">
+                                <i class="fa-solid fa-heart text-primary"></i> Faire un don ici
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Spacer for bottom nav -->
+            <div class="h-6"></div>
+        </div>
+
+        <!-- Bottom Navigation Bar (Fixed) -->
+        <div class="fixed bottom-0 w-full max-w-[375px] bg-white rounded-t-[24px] shadow-[0_-8px_30px_rgba(0,0,0,0.15)] z-50 bottom-nav-safe" id="bottom-navigation">
+            <div class="flex justify-around items-center pt-4 pb-2 px-2">
+                <!-- Home (Active) -->
+                <a href="#" class="flex flex-col items-center gap-1 group w-16">
+                    <div class="relative">
+                        <i class="fa-solid fa-house text-xl text-primary transition-transform group-active:scale-90"></i>
+                        <div class="absolute -top-1 -right-1 w-2 h-2 bg-secondary rounded-full"></div>
+                    </div>
+                    <span class="font-body text-[10px] font-bold text-primary">Accueil</span>
+                </a>
+
+                <!-- Map -->
+                <a href="#" class="flex flex-col items-center gap-1 group w-16 opacity-60 hover:opacity-100 transition-opacity">
+                    <i class="fa-solid fa-map-location-dot text-xl text-gray-400 group-hover:text-primary transition-colors"></i>
+                    <span class="font-body text-[10px] font-medium text-gray-500 group-hover:text-primary transition-colors">Carte</span>
+                </a>
+
+                <!-- Rewards -->
+                <a href="#" class="flex flex-col items-center gap-1 group w-16 opacity-60 hover:opacity-100 transition-opacity">
+                    <i class="fa-solid fa-gift text-xl text-gray-400 group-hover:text-primary transition-colors"></i>
+                    <span class="font-body text-[10px] font-medium text-gray-500 group-hover:text-primary transition-colors">Récompenses</span>
+                </a>
+
+                <!-- Profile -->
+                <a href="#" class="flex flex-col items-center gap-1 group w-16 opacity-60 hover:opacity-100 transition-opacity">
+                    <i class="fa-regular fa-user text-xl text-gray-400 group-hover:text-primary transition-colors"></i>
+                    <span class="font-body text-[10px] font-medium text-gray-500 group-hover:text-primary transition-colors">Profil</span>
+                </a>
+            </div>
+            <!-- Active Indicator Bar -->
+            <div class="w-full flex justify-around mt-1 mb-1">
+                <div class="w-16 flex justify-center">
+                    <div class="w-8 h-1 bg-primary rounded-t-full"></div>
+                </div>
+                <div class="w-16"></div>
+                <div class="w-16"></div>
+                <div class="w-16"></div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Decorative Background Elements (Inherited from previous screens) -->
+    <div class="fixed top-[-10%] right-[-20%] w-64 h-64 bg-secondary/20 rounded-full blur-3xl pointer-events-none z-0"></div>
+    <div class="fixed bottom-[20%] left-[-20%] w-72 h-72 bg-primary/40 rounded-full blur-3xl pointer-events-none z-0"></div>
+
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  var allLinks = document.querySelectorAll('a');
+  allLinks.forEach(function(link) {
+    var text = (link.innerText || link.textContent).trim().toLowerCase();
+    var href = link.getAttribute('href');
+    if (href === '#' || !href) {
+      if (text.includes('accueil') || text.includes('home')) link.href = '2-Resto People 2 - Home Screen.html';
+      else if (text.includes('carte') || text.includes('map')) link.href = '7-Resto People 2 - Partner Map.html';
+      else if (text.includes('compense') || text.includes('reward') || text.includes('points')) link.href = '6-Resto People 2 - Points & Rewa.html';
+      else if (text.includes('profil') || text.includes('profile')) link.href = '8-Resto People 2 - User Profile.html';
+      else if (text.includes('don') || text.includes('donate')) link.href = '4-Resto People 2 - Donation Sele.html';
+    }
+  });
+  // Buttons
+  var allBtns = document.querySelectorAll('button');
+  allBtns.forEach(function(btn) {
+    var text = (btn.innerText || btn.textContent).trim().toLowerCase();
+    if (!btn.onclick) {
+      if (text.includes('commencer') || text.includes('connexion') || text.includes('connecter') || text.includes('créer')) 
+        btn.onclick = function(){ window.location.href = '1-Resto People 2 - Login/Signup.html'; };
+      else if (text.includes('don rapide') || text.includes('faire un don') || text.includes('confirmer')) 
+        btn.onclick = function(){ window.location.href = '4-Resto People 2 - Donation Sele.html'; };
+      else if (text.includes('accueil')) 
+        btn.onclick = function(){ window.location.href = '2-Resto People 2 - Home Screen.html'; };
+      else if (text.includes('compense') || text.includes('reward')) 
+        btn.onclick = function(){ window.location.href = '6-Resto People 2 - Points & Rewa.html'; };
+      else if (text.includes('détails') || text.includes('voir')) 
+        btn.onclick = function(){ window.location.href = '3-Resto People 2 - Restaurant De.html'; };
+    }
+  });
+});
+</script>
+
+</body>
+</html>
