@@ -298,28 +298,34 @@ document.addEventListener('DOMContentLoaded', function() {
     var text = (link.innerText || link.textContent).trim().toLowerCase();
     var href = link.getAttribute('href');
     if (href === '#' || !href) {
-      if (text.includes('accueil') || text.includes('home')) link.href = '2-Resto People 2 - Home Screen.html';
-      else if (text.includes('carte') || text.includes('map')) link.href = '7-Resto People 2 - Partner Map.html';
-      else if (text.includes('compense') || text.includes('reward') || text.includes('points')) link.href = '6-Resto People 2 - Points & Rewa.html';
-      else if (text.includes('profil') || text.includes('profile')) link.href = '8-Resto People 2 - User Profile.html';
-      else if (text.includes('don') || text.includes('donate')) link.href = '4-Resto People 2 - Donation Sele.html';
+      if (text.includes('carte') || text.includes('map')) 
+        link.href = 'Partner Map.html';
+      else if (text.includes('compense') || text.includes('points')) 
+        link.href = 'Points & Rewa.html';
+      else if (text.includes('profil') || text.includes('profile')) 
+        link.href = 'User Profile.html';
+      else if (text.includes('don') || text.includes('donate')) 
+        link.href = 'Donation Sele.html';
     }
   });
-  // Buttons
+
   var allBtns = document.querySelectorAll('button');
   allBtns.forEach(function(btn) {
     var text = (btn.innerText || btn.textContent).trim().toLowerCase();
     if (!btn.onclick) {
-      if (text.includes('commencer') || text.includes('connexion') || text.includes('connecter') || text.includes('créer')) 
-        btn.onclick = function(){ window.location.href = '1-Resto People 2 - Login/Signup.html'; };
-      else if (text.includes('don rapide') || text.includes('faire un don') || text.includes('confirmer')) 
-        btn.onclick = function(){ window.location.href = '4-Resto People 2 - Donation Sele.html'; };
-      else if (text.includes('accueil')) 
-        btn.onclick = function(){ window.location.href = '2-Resto People 2 - Home Screen.html'; };
-      else if (text.includes('compense') || text.includes('reward')) 
-        btn.onclick = function(){ window.location.href = '6-Resto People 2 - Points & Rewa.html'; };
-      else if (text.includes('détails') || text.includes('voir')) 
-        btn.onclick = function(){ window.location.href = '3-Resto People 2 - Restaurant De.html'; };
+      if (text.includes('voir') || text.includes('détails') || 
+          text.includes('financer') || text.includes('restaurant')) 
+        btn.onclick = function(){ window.location.href = 'Restaurant De.html'; };
+      else if (text.includes('don rapide') || text.includes('faire un don')) 
+        btn.onclick = function(){ window.location.href = 'Donation Sele.html'; };
+    }
+  });
+
+  // Cards cliquables
+  var cards = document.querySelectorAll('.cursor-pointer, .card, [class*="rounded-2xl"]');
+  cards.forEach(function(card) {
+    if (!card.onclick) {
+      card.onclick = function(){ window.location.href = 'Restaurant De.html'; };
     }
   });
 });
