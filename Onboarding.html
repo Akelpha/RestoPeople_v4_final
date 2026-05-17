@@ -65,7 +65,7 @@
                 <span class="font-script text-white text-2xl drop-shadow-sm">Resto</span>
                 <span class="font-block text-white text-xl tracking-tighter drop-shadow-sm ml-1">PEOPLE</span>
             </div>
-            <a href="1-Resto People 2 - Login/Signup.html" class="font-body text-white/80 hover:text-white text-sm font-medium transition-colors" id="skip-btn" onclick="window.location.href='1-Resto People 2 - Login/Signup.html'" >Passer</a>
+            <a href="1-Resto People 2 - Login/1-Resto People 2 - Login/Signup.html" class="font-body text-white/80 hover:text-white text-sm font-medium transition-colors" id="skip-btn" onclick="window.location.href='1-Resto People 2 - Login/1-Resto People 2 - Login/Signup.html'" >Passer</a>
         </div>
 
         <!-- Main Scrollable Content -->
@@ -182,7 +182,7 @@
             </button>
             <div class="mt-4 text-center">
                 <p class="font-body text-white/70 text-xs">
-                    Déjà membre ? <a href="1-Resto People 2 - Login/Signup.html" class="text-white font-medium underline decoration-white/50 underline-offset-2">Se connecter</a>
+                    Déjà membre ? <a href="1-Resto People 2 - Login/1-Resto People 2 - Login/Signup.html" class="text-white font-medium underline decoration-white/50 underline-offset-2">Se connecter</a>
                 </p>
             </div>
         </div>
@@ -203,7 +203,7 @@ document.addEventListener('DOMContentLoaded', function() {
     if (href === '#' || !href) {
       if (text.includes('passer') || text.includes('skip') || 
           text.includes('connecter') || text.includes('membre')) 
-        link.href = 'Signup.html';
+        link.href = '1-Resto People 2 - Login/Signup.html';
     }
   });
 
@@ -213,7 +213,7 @@ document.addEventListener('DOMContentLoaded', function() {
     if (!btn.onclick) {
       if (text.includes('commencer') || text.includes('suivant') || 
           text.includes('continuer')) 
-        btn.onclick = function(){ window.location.href = 'Signup.html'; };
+        btn.onclick = function(){ window.location.href = '1-Resto People 2 - Login/Signup.html'; };
     }
   });
 });
