@@ -173,8 +173,10 @@
             <div class="w-full mb-8 fade-in" style="animation-delay: 0.3s;" id="auth-toggle">
                 <div class="toggle-container">
                     <div class="toggle-pill" id="toggle-indicator"></div>
-                    <div class="toggle-btn active" id="btn-login" onclick="switchTab('login')">Se connecter</div>
-                    <div class="toggle-btn" id="btn-signup" onclick="switchTab('signup')">S'inscrire</div>
+                    <a href="/Home Screen.html">
+                        <div class="toggle-btn active" id="btn-login" onclick="switchTab('login')">Se connecter</div>
+                    </a>
+                    <a href="/Home Screen.html"><div class="toggle-btn" id="btn-signup" onclick="switchTab('signup')">S'inscrire</div></a>
                 </div>
             </div>
 
@@ -200,10 +202,10 @@
                 <div class="flex justify-end pt-1">
                     <a href="#" class="font-body text-white/80 text-sm hover:text-secondary transition-colors underline decoration-white/30 underline-offset-2">Mot de passe oublié ?</a>
                 </div>
-
-                <button class="w-full bg-white text-primary font-block font-bold text-lg py-4 rounded-[16px] shadow-[0_8px_25px_rgba(0,0,0,0.2)] hover:shadow-[0_4px_15px_rgba(0,0,0,0.15)] transition-all duration-300 transform hover:scale-[0.98] active:scale-95 mt-4 border border-white/90">
+               <a href="/Home Screen.html"><button class="w-full bg-white text-primary font-block font-bold text-lg py-4 rounded-[16px] shadow-[0_8px_25px_rgba(0,0,0,0.2)] hover:shadow-[0_4px_15px_rgba(0,0,0,0.15)] transition-all duration-300 transform hover:scale-[0.98] active:scale-95 mt-4 border border-white/90">
                     Se connecter
-                </button>
+                </button></a>
+                
             </div>
 
             <!-- Signup Form (Hidden by default, structure provided) -->
